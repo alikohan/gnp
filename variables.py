@@ -25,22 +25,22 @@ each_step_according_to_di = 5  # Step cost calculation parameter
 
 # Environment 1:
 # Obstacles (static barriers in the world)
-obstacles_index = [[4, 1], [5, 1], [6, 2], [6, 3], [6, 4], [8, 6], [8, 7], [8, 8], [8, 9], [9, 2], [9, 3]]
+obstacles_index = [[4, 1], [5, 1], [2, 7], [2, 8], [2, 9], [5, 8], [6, 2], [6, 3], [6, 8], [8, 6], [8, 7], [8, 8], [9, 2], [9, 3]]
 
 # Initial tile positions (tiles that need to be moved to holes)
-initial_tiles_index = [[3, 2], [5, 3], [8, 3]]
+initial_tiles_index = [[1, 7], [2, 3], [7, 8]]
 
 # Initial hole positions (target locations for tiles)
-initial_holes_index = [[3, 4], [4, 5], [7, 7]]
+initial_holes_index = [[1, 9], [2, 5], [4, 5]]
 
 # Initial agent positions (agents that will be controlled by GNP networks)
-initial_agents_index = [[3, 1], [7, 4], [9, 9]]
+initial_agents_index = [[3, 1], [8, 2], [9, 9]]
 
 # Environment 2:
-# obstacles_index = [[4, 1], [5, 1], [2, 7], [2, 8], [2, 9], [5, 8], [6, 2], [6, 3], [6, 8], [8, 6], [8, 7], [8, 8], [9, 2], [9, 3]]
-# initial_tiles_index = [[1, 7], [2, 3], [7, 8]]
-# initial_holes_index = [[1, 9], [2, 5], [4, 5]]
-# initial_agents_index = [[3, 1], [8, 2], [9, 9]]
+# obstacles_index = [[4, 1], [5, 1], [6, 2], [6, 3], [6, 4], [8, 6], [8, 7], [8, 8], [8, 9], [9, 2], [9, 3]]
+# initial_tiles_index = [[3, 2], [5, 3], [8, 3]]
+# initial_holes_index = [[3, 4], [4, 5], [7, 7]]
+# initial_agents_index = [[3, 1], [7, 4], [9, 9]]
 
 # Environment 3:
 # obstacles_index = [[1, 4], [2, 4], [2, 8], [2, 9], [4, 1], [5, 1], [2, 7], [5, 8], [6, 2], [6, 3], [6, 8], [8, 7], [8, 8], [9, 2], [9, 3]]
