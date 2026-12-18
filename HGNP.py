@@ -82,6 +82,10 @@ pm = variables.pm # probability of mutation
 fitness_bias = variables.fitness_bias # bias for calculate in roullete wheel
 epoch_number = variables.epoch_number
 run_GA_times = variables.run_GA_times
+alpha_elim = variables.alpha_elim
+P_elim = variables.P_elim
+alpha_m = variables.alpha_m
+pm_new = variables.pm_new
 
 
 # ============================================================================
@@ -315,7 +319,7 @@ def optimize_possibility(individual):
 # GENETIC OPERATORS
 # ============================================================================
 
-def eliminate_loops(individual):
+def eliminate_loops(individual, epoch):
     """Eliminate loops in the GNP network structure."""
     for i in range(1, len(individual)):
         connections = individual[i][3:-1:2]
@@ -329,10 +333,11 @@ def eliminate_loops(individual):
                 elif individual[connection][0] == individual[i][0] == 1: # eliminate judgement loops
                     # if random.random() < (1 / (transform_value(ind_fitness, 0, max_fitness, 1, 1.5) * transform_value(epoch, 0, epoch_number, 1, 2))) * 0.4:
                     # if random.random() < (1 / (transform_value(ind_fitness, 0, 500, 0, 1) + 1) ** 3) * 1.58:
-                    if random.random() < 0.5:
-                        individual[i][individual[i].index(connection)] = random.randrange(2, len(individual))
-                    else:
-                        individual[connection][individual[connection].index(i)] = random.randrange(2, len(individual))
+                    if random.random() < (alpha_elim / (transform_value(epoch, 0, epoch_number, 1, 2) + alpha_elim)) * P_elim:
+                        if random.random() < 0.5:
+                            individual[i][individual[i].index(connection)] = random.randrange(2, len(individual))
+                        else:
+                            individual[connection][individual[connection].index(i)] = random.randrange(2, len(individual))
     return individual
 
 
@@ -347,7 +352,7 @@ def crossover(individual1, individual2, fitness1, fitness2, epoch, max_fitness):
         # NON-LINEAR FUNCTION:
         # if random.random() < (pc * -(((transform_value(epoch, 0, 500, 0, 1) + 0.3) ** 4 - 1) * ((ind1_optimized_possibilty[i] + ind2_optimized_possibilty[i]) / 4) - 1)):
         # LINEAR FUNCTION:
-        if random.random() < pc * -(transform_value(epoch, 0, 500, 0, 1) * (ind1_optimized_possibilty[i] + ind2_optimized_possibilty[i] - 1) + 1):
+        if random.random() < pc * -(transform_value(epoch, 0, epoch_number, 0, 1) * (ind1_optimized_possibilty[i] + ind2_optimized_possibilty[i] - 1) + 1):
             temp = individual1[i][3:]
             individual1[i][3:] = individual2[i][3:]
             individual2[i][3:] = temp
@@ -367,7 +372,7 @@ def mutation(individual, epoch):
     for i in range(end_judgement_node + 1):
         for j in range(3, len(individual[i]), 2):
             if individual[individual[i][j]][0] == 1:
-                if random.random() < (0.15 / (transform_value(epoch, 0, epoch_number, 0, 1) + 0.15)) * 0.16:
+                if random.random() < (alpha_m / (transform_value(epoch, 0, epoch_number, 0, 1) + alpha_m)) * pm_new:
                     candidate_node = i # because connection genes should not include current node (to avoid loop in network)
                     while candidate_node == i:
                         candidate_node = random.randrange(beginning_processing_node, end_processing_node + 1)
@@ -502,7 +507,7 @@ def run_GA(max_fitness_of_each_epoch):
         individuals = new_individuals
         for j in range(2 ,len(new_individuals)): #***** hold 2 best
             mutation(new_individuals[j], i)
-            new_individuals[j] = eliminate_loops(new_individuals[j])
+            new_individuals[j] = eliminate_loops(new_individuals[j], i)
 
     fitnesses = []
     for j in range(population_size):
