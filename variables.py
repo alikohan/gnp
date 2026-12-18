@@ -71,7 +71,11 @@ population_size = 100  # Number of individuals in the population (should be even
 pc = 0.4  # Probability of crossover
 pm = 0.01  # Probability of mutation
 fitness_bias = 10  # Bias value for roulette wheel selection calculation
+alpha_elim = 0.5
+P_elim = 0.8
+alpha_m = 0.15
+pm_new = 0.15
 
 # Evolution settings
-epoch_number = 10  # Number of generations/epochs to run
-run_GA_times = 2  # Number of independent GA runs to execute (for statistical analysis)
+epoch_number = 1000  # Number of generations/epochs to run
+run_GA_times = 50  # Number of independent GA runs to execute (for statistical analysis)
