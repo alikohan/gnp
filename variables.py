@@ -72,7 +72,7 @@ pc = 0.4  # Probability of crossover
 pm = 0.01  # Probability of mutation
 fitness_bias = 10  # Bias value for roulette wheel selection calculation
 alpha_elim = 0.5
-P_elim = 0.8
+p_elim = 0.8
 alpha_m = 0.15
 pm_new = 0.15
 
